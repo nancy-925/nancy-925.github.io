@@ -411,6 +411,16 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
           <li><strong>Packets.</strong> Each packet is a 4-byte header (type, message ID, sequence number) plus 28 audio samples, built on the stack and loaded into the radio over SPI. Messages are capped at 7.5 s, which fills the receiver's 64 KB buffer.</li>
           <li><strong>Playback.</strong> The receiver drops each packet into its slot by sequence number, in a buffer pre-filled with silence. On a tap, samples are converted to 16-bit and played through the I2S amp at 8.33 kHz.</li>
         </ul>
+        <h3>Wiring</h3>
+        <p>Both units are wired the same way. The mic goes to the ADC, the radio to SPI1 plus two GPIO pins, and the amp to the SAI peripheral running I2S.</p>
+        <figure>
+          <a href="img/ee186-walkie-wiring.png"><img src="img/ee186-walkie-wiring.png" alt="Wiring diagram for one walkie-talkie: the MAX4466 mic output goes to PA3, the nRF24L01 radio connects to SPI1 on PA5, PA6 and PA7 with CE on PD15 and CSN on PD14 and a 47 µF capacitor across its power pins, and the MAX98357A amp connects to PE4, PE5 and PE6 and drives a speaker." width="3600" height="2480" loading="lazy"></a>
+          <figcaption>Wiring for one unit (click to enlarge).</figcaption>
+        </figure>
+        <figure>
+          <a href="img/ee186-walkie-pinout.png"><img src="img/ee186-walkie-pinout.png" alt="Pinout of the NUCLEO-L4R5ZI showing each pin used: PA3 for the ADC, PA5, PA6, PA7, PD14 and PD15 for the radio, PE4, PE5 and PE6 for the I2S amp, PC13 for the button, PC7, PB7 and PB14 for the LEDs, PG7 and PG8 for serial, and the 3V3, 5V and GND power pins." width="3000" height="1960" loading="lazy"></a>
+          <figcaption>Every pin the firmware uses, colored by peripheral.</figcaption>
+        </figure>
         <h3>Turning the ACKs off</h3>
         <p>I first used the radio's automatic acknowledgements, where the sender retries a packet until the receiver replies. On my boards the replies back to the sender were unreliable: the receiver got the start packet, but the sender never heard back and gave up. I turned acknowledgements off. The start and end packets are now sent five times each, and a lost audio packet just plays as 3.4 ms of silence. In testing, a 2 s message arrived with 600 of 600 packets.</p>
       </div>
