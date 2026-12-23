@@ -226,6 +226,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
       <li><a href="#dropsense"><span class="idx-title">Capacitive sensor boards</span><span class="idx-meta">DropSense · 2026</span><span class="idx-sum">A 1.1 × 0.5 in readout board and probe for DropSense, a spinout from Stanford's Tarpeh Lab, and now an isolated pH sensing front end.</span></a></li>
       <li><a href="#dronehacks"><span class="idx-title">Radar-camera integrated SLAM</span><span class="idx-meta">Stanford DroneHacks · 2026</span><span class="idx-sum">Raw radar capture, power and frame timing for a drone that fuses radar with a camera. 2nd, Most Technically Impressive.</span></a></li>
       <li><a href="#sky3"><span class="idx-title">Electrical systems for a VTOL drone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading the electrical sector of the club's fixed-wing VTOL: propulsion, power and redundancy, and avionics.</span></a></li>
+      <li><a href="#walkie-talkies"><span class="idx-title">Push-to-talk walkie-talkies</span><span class="idx-meta">EE 186 final project · 2026</span><span class="idx-sum">Two STM32 boards that record your voice, stream it over a 2.4 GHz radio while you talk, and play it back on the other unit.</span></a></li>
       <li><a href="#glove"><span class="idx-title">Gesture-controlled drone camera</span><span class="idx-meta">Independent · 2026</span><span class="idx-sum">A sensor glove that flies a drone, plus a computer-vision mode.</span></a></li>
       <li><a href="#bare-metal"><span class="idx-title">Bare-metal RISC-V system</span><span class="idx-meta">CS107E · 2026</span><span class="idx-sum">Drivers, a memory allocator, and an interrupt-driven console with no operating system.</span></a></li>
       <li><a href="#mango-run"><span class="idx-title">mango-run</span><span class="idx-meta">CS107E final project · 2026</span><span class="idx-sum">A side-scrolling game on the Mango Pi that you play by physically jumping, read through an accelerometer.</span></a></li>
@@ -408,6 +409,39 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
         </ul>
         <h3>Failsafes</h3>
         <p>The power sub-team writes a failsafe table covering RC loss, telemetry loss, low battery, and GPS loss, each with an agreed response in both hover and cruise, then sets those failsafes on the flight controller before handing it to a pilot with a pre-flight checklist.</p>
+      </div>
+    </div>
+  </article>
+
+  <!-- EE186 walkie-talkies -->
+  <article class="project" id="walkie-talkies">
+    <div class="proj-head">
+      <div class="eyebrow">EE 186 · Class project</div>
+      <h2>Push-to-talk walkie-talkies</h2>
+      <div class="proj-sub"><span class="chip built">Complete</span><span>Fall 2026</span></div>
+    </div>
+    <div class="proj-body">
+      <dl class="spec">
+        <div><dt>Boards</dt><dd>Two NUCLEO-L4R5ZI (STM32L4, Cortex-M4)</dd></div>
+        <div><dt>Parts</dt><dd>MAX4466 mic and preamp, nRF24L01+PA+LNA radio, MAX98357A I2S amp and speaker</dd></div>
+        <div><dt>Interfaces</dt><dd>ADC triggered by a timer, SPI to the radio, I2S (SAI) to the amp, GPIO button and LEDs</dd></div>
+        <div><dt>Tools</dt><dd>C, STM32CubeIDE, STM32 HAL</dd></div>
+      </dl>
+      <div class="story">
+        <p>Two handheld walkie-talkies built on STM32 boards. Hold the button and talk: your voice is recorded and streamed over a 2.4 GHz radio in 32-byte packets while you're still speaking. The other unit chimes and flashes blue, and a tap plays the message. Both boards run the same firmware, so either one can send or receive.</p>
+        <figure>
+          <a href="img/ee186-walkie-poster.jpg"><img src="img/ee186-walkie-poster.jpg" alt="Project poster: system design from microphone to speaker, the 32-byte packet layout, flowcharts for recording, double buffering, sending and receiving a message, and results with a photo of the two boards and serial output." width="2400" height="1800" loading="lazy"></a>
+          <figcaption>The project poster (click to enlarge).</figcaption>
+        </figure>
+        <h3>How it works</h3>
+        <ul class="decisions">
+          <li><strong>Recording.</strong> A timer triggers the ADC 8,333 times a second in hardware. An interrupt keeps the top 8 bits of each 12-bit reading, so one sample is one byte.</li>
+          <li><strong>Double buffering.</strong> Samples go into one of two 280-sample buffers. While one fills, the other is sent as 10 packets, so recording never pauses and the message arrives about 34 ms after you let go.</li>
+          <li><strong>Packets.</strong> Each packet is a 4-byte header (type, message ID, sequence number) plus 28 audio samples, built on the stack and loaded into the radio over SPI. Messages are capped at 7.5 s, which fills the receiver's 64 KB buffer.</li>
+          <li><strong>Playback.</strong> The receiver drops each packet into its slot by sequence number, in a buffer pre-filled with silence. On a tap, samples are converted to 16-bit and played through the I2S amp at 8.33 kHz.</li>
+        </ul>
+        <h3>Turning the ACKs off</h3>
+        <p>I first used the radio's automatic acknowledgements, where the sender retries a packet until the receiver replies. On my boards the replies back to the sender were unreliable: the receiver got the start packet, but the sender never heard back and gave up. I turned acknowledgements off. The start and end packets are now sent five times each, and a lost audio packet just plays as 3.4 ms of silence. In testing, a 2 s message arrived with 600 of 600 packets.</p>
       </div>
     </div>
   </article>
