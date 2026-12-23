@@ -139,6 +139,10 @@ p { margin: 0; }
 .fc-fig img { width: 100%; height: auto; display: block; }
 .fc-sch { margin: 8px 0 4px; max-width: 100%; }
 .fc-sch img { width: 100%; height: auto; display: block; background: #f5f4ee; }
+.fc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 4px; }
+.fc-pair figure { margin: 0; }
+.fc-pair img { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .fc-pair { grid-template-columns: 1fr; } }
 .dh-media { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
 @media (max-width: 640px) { .dh-media { grid-template-columns: minmax(0, 1fr); } }
 .results { border-collapse: collapse; width: 100%; max-width: 66ch; font-size: 15px; }
@@ -363,7 +367,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
         <p>Because the board is the airframe, the electrical and mechanical decisions are tied together: where the IMU sits relative to the spinning motors, how motor current shares the battery with the logic, and how stiff the board needs to be to keep vibration out of the sensor readings.</p>
         <h3>Where it stands (December 2026)</h3>
         <ul>
-          <li><strong>Schematic: done.</strong> Split into power, motor, indicator and MCU sheets, with every footprint matched to the part being ordered and the electrical rules check clean.</li>
+          <li><strong>Schematic: done.</strong> Grouped into power, USB, motor, indicator and MCU blocks, with every footprint matched to the part being ordered and the electrical rules check clean.</li>
           <li><strong>Board setup.</strong> Four copper layers: signals on the outer layers, a solid ground plane on the first inner layer and a power plane on the second, with design rules set safely above the board house's minimums. The drone-shaped outline was drawn as a DXF and imported, with motor mounts in each arm.</li>
           <li><strong>Version 1, then a redesign.</strong> I placed and routed a complete first layout, reviewed it, and then started the placement over. Version 2 is placed by hand around a short, straight power path and a quiet zone around the IMU. I reassigned the motor and LED pins to shorten the routes and to keep a motor off a pin the chip reads at startup, and added test pads for 3.3 V, ground, TX, RX and EN so a dead board is easy to debug.</li>
           <li><strong>Mechanical fit.</strong> The USB-C port sits flush with the front edge, the battery plug opens at a side edge, and each motor solders straight into plated holes at the end of its arm. The motor circuits are sized for the larger 720-size motors, which draw roughly 2 to 3 A each at full throttle.</li>
@@ -371,19 +375,35 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
           <li><strong>Next.</strong> Choose the battery and match its plug and polarity, fill in the part numbers, and order the boards with assembly. Meanwhile the firmware is being checked on an ESP32-S3 dev kit: Espressif's open-source ESP-Drone firmware, built for the S3, reading the IMU and driving the motor pins.</li>
         </ul>
         <p>I'm also writing the team's lesson plans, so newer members learn schematic capture, PCB layout, power design and firmware by building the drone with us.</p>
+        <h3>Version 2 in KiCad</h3>
         <figure class="fc-fig">
-          <img src="img/fc-3d.jpg" alt="3D render of the drone-shaped flight controller board: four arms ending in motor rings, the ESP32-S3 module at the front with its antenna past the edge, and the IMU near the center." width="791" height="773" loading="lazy">
-          <figcaption>An early placement in KiCad's 3D view. The ESP32-S3 antenna hangs past the edge, the IMU sits near the center of rotation, and the motors connect at the end of each arm.</figcaption>
+          <img src="img/fc-v2-3d-angle.jpg" alt="Angled 3D render of the Sky Epsilon version 2 board: a green drone-shaped PCB with four arms ending in motor mounts, the ESP32-S3 module with its antenna past the back edge, and small components packed around it." width="1432" height="1316" loading="lazy">
+          <figcaption>The finished version 2 board in KiCad's 3D view. The board is the drone's frame: motors mount at the ends of the four arms.</figcaption>
         </figure>
+        <figure class="fc-sch">
+          <a href="img/fc-v2-pcb.png"><img src="img/fc-v2-pcb.png" alt="KiCad PCB editor view of the routed version 2 board: copper fill and tracks around the ESP32-S3 module, the USB-C connector at the front, test pads TP1 to TP5, motor pads labeled M1 to M4, and a hatched antenna keep-out zone past the module." width="1184" height="1180" loading="lazy"></a>
+          <figcaption>The routed board in the PCB editor (click to enlarge). The hatched area past the module is the antenna keep-out zone, where no copper is allowed so the Wi-Fi signal isn't blocked.</figcaption>
+        </figure>
+        <div class="fc-pair">
+          <figure>
+            <img src="img/fc-v2-3d-top.jpg" alt="Top view of the version 2 board in 3D: USB-C connector at the front edge, IMU behind it, ESP32-S3 module in the middle, motor drivers and through-hole motor pads near each arm." width="1344" height="1316" loading="lazy">
+            <figcaption>Top: USB-C at the front edge, the IMU near the center, motor drivers beside each arm.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/fc-v2-3d-bottom.jpg" alt="Bottom view of the version 2 board in 3D, with silkscreen labels for the FRONT arrow, the battery connector polarity, BOOT and RESET buttons, test pads labeled EN, GND, RX, TX and 3V3, and the text SKY EPSILON V2 12/22/26." width="1400" height="1336" loading="lazy">
+            <figcaption>Bottom: silkscreen labels for battery polarity, BOOT and RESET, and the five debug test pads.</figcaption>
+          </figure>
+        </div>
         <h3>The schematic</h3>
         <figure class="fc-sch">
-          <a href="img/fc-schematic.png"><img src="img/fc-schematic.png" alt="KiCad schematic of the Sky Epsilon flight controller: ESP32-S3 module, MPU-6050 IMU on I2C, USB-C connector with ESD protection, battery and USB power path, 3.3 V regulator, four MOSFET motor drivers with flyback diodes, battery voltage divider, and status LEDs." width="1352" height="924" loading="lazy"></a>
-          <figcaption>The schematic as of version 1 in KiCad (click to enlarge). Version 2 moves some motor and LED pins and adds debug test pads.</figcaption>
+          <a href="img/fc-schematic.png"><img src="img/fc-schematic.png" alt="KiCad schematic of the Sky Epsilon version 2 flight controller, including test pads TP1 to TP5: ESP32-S3 module, MPU-6050 IMU on I2C, USB-C connector with ESD protection, battery and USB power path, 3.3 V regulator, four MOSFET motor drivers with flyback diodes, battery voltage divider, and status LEDs." width="1890" height="1334" loading="lazy"></a>
+          <figcaption>The version 2 schematic in KiCad (click to enlarge).</figcaption>
         </figure>
         <ul>
           <li><strong>Brain and sensor.</strong> An ESP32-S3 module reads an MPU-6050 IMU over I2C (10 kΩ pull-ups), with the IMU's interrupt line wired back to the ESP32. A ferrite bead and 10 µF + 0.1 µF capacitors filter the ESP32's 3.3 V supply.</li>
           <li><strong>Power.</strong> USB-C or the 1S battery feeds the system rail: a Schottky diode passes USB power, and a P-channel MOSFET switches the battery in only when USB is unplugged. A 3.3 V regulator powers the logic, and an 82 kΩ / 82 kΩ divider lets the ESP32 measure battery voltage.</li>
-          <li><strong>Motors.</strong> Four low-side N-channel MOSFETs, driven by ESP32 pins, switch the brushed motors. Each has a 10 kΩ gate pull-down so the motors stay off during boot, and a Schottky flyback diode to catch the motor's voltage spike when it switches off.</li>
+          <li><strong>Motors.</strong> Four low-side N-channel MOSFETs, driven by ESP32 pins, switch the brushed motors. Each has a 10 kΩ gate pull-down so the motors stay off during boot, a Schottky flyback diode to catch the motor's voltage spike when it switches off, and its own 22 µF capacitor to steady the battery voltage when the motor draws current.</li>
+          <li><strong>Status and debugging.</strong> Blue, red and green LEDs the firmware can drive, a white power LED, BOOT and RESET buttons, and test pads for 3.3 V, ground, TX, RX and EN.</li>
           <li><strong>USB.</strong> The USB-C connector uses 5.1 kΩ resistors on its CC pins to request power, and an ESD protection chip guards the data lines that go to the ESP32's built-in USB for programming.</li>
         </ul>
         <h3>Before this</h3>
