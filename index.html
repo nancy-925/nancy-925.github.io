@@ -139,6 +139,10 @@ p { margin: 0; }
 .fc-fig img { width: 100%; height: auto; display: block; }
 .fc-sch { margin: 8px 0 4px; max-width: 100%; }
 .fc-sch img { width: 100%; height: auto; display: block; background: #f5f4ee; }
+.fc-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 4px; }
+.fc-pair figure { margin: 0; }
+.fc-pair img { width: 100%; height: auto; display: block; }
+@media (max-width: 640px) { .fc-pair { grid-template-columns: 1fr; } }
 .dh-media { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; align-items: start; }
 @media (max-width: 640px) { .dh-media { grid-template-columns: minmax(0, 1fr); } }
 .results { border-collapse: collapse; width: 100%; max-width: 66ch; font-size: 15px; }
@@ -218,16 +222,81 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
 
   <nav class="index" aria-label="Projects">
     <ol>
+      <li><a href="#flight-controller"><span class="idx-title">Custom flight controller for a microdrone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading a team in Stanford's UAV club designing a flight controller PCB that doubles as the drone's frame; version 2 is fully routed.</span></a></li>
       <li><a href="#dropsense"><span class="idx-title">Capacitive sensor boards</span><span class="idx-meta">DropSense · 2026</span><span class="idx-sum">A 1.1 × 0.5 in readout board and probe for DropSense, a spinout from Stanford's Tarpeh Lab, and now an isolated pH sensing front end.</span></a></li>
       <li><a href="#dronehacks"><span class="idx-title">Radar-camera integrated SLAM</span><span class="idx-meta">Stanford DroneHacks · 2026</span><span class="idx-sum">Raw radar capture, power and frame timing for a drone that fuses radar with a camera. 2nd, Most Technically Impressive.</span></a></li>
       <li><a href="#sky3"><span class="idx-title">Electrical systems for a VTOL drone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading the electrical sector of the club's fixed-wing VTOL: propulsion, power and redundancy, and avionics.</span></a></li>
-      <li><a href="#flight-controller"><span class="idx-title">Custom flight controller for a microdrone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading a team in Stanford's UAV club designing a flight controller PCB that doubles as the drone's frame; version 2 is fully routed.</span></a></li>
       <li><a href="#walkie-talkies"><span class="idx-title">Push-to-talk walkie-talkies</span><span class="idx-meta">EE 186 final project · 2026</span><span class="idx-sum">Two STM32 boards that record your voice, stream it over a 2.4 GHz radio while you talk, and play it back on the other unit.</span></a></li>
       <li><a href="#glove"><span class="idx-title">Gesture-controlled drone camera</span><span class="idx-meta">Independent · 2026</span><span class="idx-sum">A sensor glove that flies a drone, plus a computer-vision mode.</span></a></li>
       <li><a href="#bare-metal"><span class="idx-title">Bare-metal RISC-V system</span><span class="idx-meta">CS107E · 2026</span><span class="idx-sum">Drivers, a memory allocator, and an interrupt-driven console with no operating system.</span></a></li>
       <li><a href="#mango-run"><span class="idx-title">mango-run</span><span class="idx-meta">CS107E final project · 2026</span><span class="idx-sum">A side-scrolling game on the Mango Pi that you play by physically jumping, read through an accelerometer.</span></a></li>
     </ol>
   </nav>
+
+  <!-- Skyrunners -->
+  <article class="project" id="flight-controller">
+    <div class="proj-head">
+      <div class="eyebrow">Stanford UAV Club · Skyrunners team</div>
+      <h2>Custom flight controller for a microdrone (Sky Epsilon)</h2>
+      <div class="proj-sub"><span class="chip wip">Routed · ordering next</span><span>Technical Lead · Oct 2026 – present (Systems Engineer since Sep 2025)</span></div>
+    </div>
+    <div class="proj-body">
+      <dl class="spec">
+        <div><dt>Role</dt><dd>Technical lead for the team</dd></div>
+        <div><dt>Board</dt><dd>Flight controller PCB shaped as the drone's frame, motor mounts in its arms</dd></div>
+        <div><dt>Parts</dt><dd>ESP32-S3, MPU-6050 IMU, MOSFET drivers for four brushed coreless motors, USB-C power and programming, 3.3 V LDO regulator, 1S LiPo</dd></div>
+        <div><dt>Layout</dt><dd>4 layers, hand-placed and fully routed, DRC clean</dd></div>
+        <div><dt>Tools</dt><dd>KiCad, ESP-IDF (ESP-Drone firmware)</dd></div>
+      </dl>
+      <div class="story">
+        <p>I lead the Skyrunners team in Stanford's UAV club, building a micro drone whose custom flight controller PCB doubles as the frame. The motors mount directly into the board's arms, so there is no separate frame to build or carry.</p>
+        <p>Because the board is the airframe, the electrical and mechanical decisions are tied together: where the IMU sits relative to the spinning motors, how motor current shares the battery with the logic, and how stiff the board needs to be to keep vibration out of the sensor readings.</p>
+        <h3>Where it stands (December 2026)</h3>
+        <ul>
+          <li><strong>Schematic: done.</strong> Grouped into power, USB, motor, indicator and MCU blocks, with every footprint matched to the part being ordered and the electrical rules check clean.</li>
+          <li><strong>Board setup.</strong> Four copper layers: signals on the outer layers, a solid ground plane on the first inner layer and a power plane on the second, with design rules set safely above the board house's minimums. The drone-shaped outline was drawn as a DXF and imported, with motor mounts in each arm.</li>
+          <li><strong>Version 1, then a redesign.</strong> I placed and routed a complete first layout, reviewed it, and then started the placement over. Version 2 is placed by hand around a short, straight power path and a quiet zone around the IMU. I reassigned the motor and LED pins to shorten the routes and to keep a motor off a pin the chip reads at startup, and added test pads for 3.3 V, ground, TX, RX and EN so a dead board is easy to debug.</li>
+          <li><strong>Mechanical fit.</strong> The USB-C port sits flush with the front edge, the battery plug opens at a side edge, and each motor solders straight into plated holes at the end of its arm. The motor circuits are sized for the larger 720-size motors, which draw roughly 2 to 3 A each at full throttle.</li>
+          <li><strong>Routing: done.</strong> Every connection is routed, the ground fill is in, and the design rules check reports zero errors. Silkscreen labels mark battery polarity, motor numbers, the BOOT and RESET buttons, the test pads and the front of the board.</li>
+          <li><strong>Next.</strong> Choose the battery and match its plug and polarity, fill in the part numbers, and order the boards with assembly. Meanwhile the firmware is being checked on an ESP32-S3 dev kit: Espressif's open-source ESP-Drone firmware, built for the S3, reading the IMU and driving the motor pins.</li>
+        </ul>
+        <p>I'm also writing the team's lesson plans, so newer members learn schematic capture, PCB layout, power design and firmware by building the drone with us.</p>
+        <h3>Version 2 in KiCad</h3>
+        <figure class="fc-fig">
+          <img src="img/fc-v2-3d-angle.jpg" alt="Angled 3D render of the Sky Epsilon version 2 board: a green drone-shaped PCB with four arms ending in motor mounts, the ESP32-S3 module with its antenna past the back edge, and small components packed around it." width="1432" height="1316" loading="lazy">
+          <figcaption>The finished version 2 board in KiCad's 3D view. The board is the drone's frame: motors mount at the ends of the four arms.</figcaption>
+        </figure>
+        <figure class="fc-sch">
+          <a href="img/fc-v2-pcb.png"><img src="img/fc-v2-pcb.png" alt="KiCad PCB editor view of the routed version 2 board: copper fill and tracks around the ESP32-S3 module, the USB-C connector at the front, test pads TP1 to TP5, motor pads labeled M1 to M4, and a hatched antenna keep-out zone past the module." width="1184" height="1180" loading="lazy"></a>
+          <figcaption>The routed board in the PCB editor (click to enlarge). The hatched area past the module is the antenna keep-out zone, where no copper is allowed so the Wi-Fi signal isn't blocked.</figcaption>
+        </figure>
+        <div class="fc-pair">
+          <figure>
+            <img src="img/fc-v2-3d-top.jpg" alt="Top view of the version 2 board in 3D: USB-C connector at the front edge, IMU behind it, ESP32-S3 module in the middle, motor drivers and through-hole motor pads near each arm." width="1344" height="1316" loading="lazy">
+            <figcaption>Top: USB-C at the front edge, the IMU near the center, motor drivers beside each arm.</figcaption>
+          </figure>
+          <figure>
+            <img src="img/fc-v2-3d-bottom.jpg" alt="Bottom view of the version 2 board in 3D, with silkscreen labels for the FRONT arrow, the battery connector polarity, BOOT and RESET buttons, test pads labeled EN, GND, RX, TX and 3V3, and the text SKY EPSILON V2 12/22/26." width="1400" height="1336" loading="lazy">
+            <figcaption>Bottom: silkscreen labels for battery polarity, BOOT and RESET, and the five debug test pads.</figcaption>
+          </figure>
+        </div>
+        <h3>The schematic</h3>
+        <figure class="fc-sch">
+          <a href="img/fc-schematic.png"><img src="img/fc-schematic.png" alt="KiCad schematic of the Sky Epsilon version 2 flight controller, including test pads TP1 to TP5: ESP32-S3 module, MPU-6050 IMU on I2C, USB-C connector with ESD protection, battery and USB power path, 3.3 V regulator, four MOSFET motor drivers with flyback diodes, battery voltage divider, and status LEDs." width="1890" height="1334" loading="lazy"></a>
+          <figcaption>The version 2 schematic in KiCad (click to enlarge).</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Brain and sensor.</strong> An ESP32-S3 module reads an MPU-6050 IMU over I2C (10 kΩ pull-ups), with the IMU's interrupt line wired back to the ESP32. A ferrite bead and 10 µF + 0.1 µF capacitors filter the ESP32's 3.3 V supply.</li>
+          <li><strong>Power.</strong> USB-C or the 1S battery feeds the system rail: a Schottky diode passes USB power, and a P-channel MOSFET switches the battery in only when USB is unplugged. A 3.3 V regulator powers the logic, and an 82 kΩ / 82 kΩ divider lets the ESP32 measure battery voltage.</li>
+          <li><strong>Motors.</strong> Four low-side N-channel MOSFETs, driven by ESP32 pins, switch the brushed motors. Each has a 10 kΩ gate pull-down so the motors stay off during boot, a Schottky flyback diode to catch the motor's voltage spike when it switches off, and its own 22 µF capacitor to steady the battery voltage when the motor draws current.</li>
+          <li><strong>Status and debugging.</strong> Blue, red and green LEDs the firmware can drive, a white power LED, BOOT and RESET buttons, and test pads for 3.3 V, ground, TX, RX and EN.</li>
+          <li><strong>USB.</strong> The USB-C connector uses 5.1 kΩ resistors on its CC pins to request power, and an ESD protection chip guards the data lines that go to the ESP32's built-in USB for programming.</li>
+        </ul>
+        <h3>Before this</h3>
+        <p>As a systems engineer on the team's fixed-wing autonomous aircraft, I designed and tested fuselage and structural components, and planned the payload layout and vibration-isolating sensor mounts from center-of-gravity analysis.</p>
+      </div>
+    </div>
+  </article>
 
   <!-- DropSense -->
   <article class="project" id="dropsense">
@@ -340,55 +409,6 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
         </ul>
         <h3>Failsafes</h3>
         <p>The power sub-team writes a failsafe table covering RC loss, telemetry loss, low battery, and GPS loss, each with an agreed response in both hover and cruise, then sets those failsafes on the flight controller before handing it to a pilot with a pre-flight checklist.</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- Skyrunners -->
-  <article class="project" id="flight-controller">
-    <div class="proj-head">
-      <div class="eyebrow">Stanford UAV Club · Skyrunners team</div>
-      <h2>Custom flight controller for a microdrone (Sky Epsilon)</h2>
-      <div class="proj-sub"><span class="chip wip">Routed · ordering next</span><span>Technical Lead · Oct 2026 – present (Systems Engineer since Sep 2025)</span></div>
-    </div>
-    <div class="proj-body">
-      <dl class="spec">
-        <div><dt>Role</dt><dd>Technical lead for the team</dd></div>
-        <div><dt>Board</dt><dd>Flight controller PCB shaped as the drone's frame, motor mounts in its arms</dd></div>
-        <div><dt>Parts</dt><dd>ESP32-S3, MPU-6050 IMU, MOSFET drivers for four brushed coreless motors, USB-C power and programming, 3.3 V LDO regulator, 1S LiPo</dd></div>
-        <div><dt>Layout</dt><dd>4 layers, hand-placed and fully routed, DRC clean</dd></div>
-        <div><dt>Tools</dt><dd>KiCad, ESP-IDF (ESP-Drone firmware)</dd></div>
-      </dl>
-      <div class="story">
-        <p>I lead the Skyrunners team in Stanford's UAV club, building a micro drone whose custom flight controller PCB doubles as the frame. The motors mount directly into the board's arms, so there is no separate frame to build or carry.</p>
-        <p>Because the board is the airframe, the electrical and mechanical decisions are tied together: where the IMU sits relative to the spinning motors, how motor current shares the battery with the logic, and how stiff the board needs to be to keep vibration out of the sensor readings.</p>
-        <h3>Where it stands (December 2026)</h3>
-        <ul>
-          <li><strong>Schematic: done.</strong> Split into power, motor, indicator and MCU sheets, with every footprint matched to the part being ordered and the electrical rules check clean.</li>
-          <li><strong>Board setup.</strong> Four copper layers: signals on the outer layers, a solid ground plane on the first inner layer and a power plane on the second, with design rules set safely above the board house's minimums. The drone-shaped outline was drawn as a DXF and imported, with motor mounts in each arm.</li>
-          <li><strong>Version 1, then a redesign.</strong> I placed and routed a complete first layout, reviewed it, and then started the placement over. Version 2 is placed by hand around a short, straight power path and a quiet zone around the IMU. I reassigned the motor and LED pins to shorten the routes and to keep a motor off a pin the chip reads at startup, and added test pads for 3.3 V, ground, TX, RX and EN so a dead board is easy to debug.</li>
-          <li><strong>Mechanical fit.</strong> The USB-C port sits flush with the front edge, the battery plug opens at a side edge, and each motor solders straight into plated holes at the end of its arm. The motor circuits are sized for the larger 720-size motors, which draw roughly 2 to 3 A each at full throttle.</li>
-          <li><strong>Routing: done.</strong> Every connection is routed, the ground fill is in, and the design rules check reports zero errors. Silkscreen labels mark battery polarity, motor numbers, the BOOT and RESET buttons, the test pads and the front of the board.</li>
-          <li><strong>Next.</strong> Choose the battery and match its plug and polarity, fill in the part numbers, and order the boards with assembly. Meanwhile the firmware is being checked on an ESP32-S3 dev kit: Espressif's open-source ESP-Drone firmware, built for the S3, reading the IMU and driving the motor pins.</li>
-        </ul>
-        <p>I'm also writing the team's lesson plans, so newer members learn schematic capture, PCB layout, power design and firmware by building the drone with us.</p>
-        <figure class="fc-fig">
-          <img src="img/fc-3d.jpg" alt="3D render of the drone-shaped flight controller board: four arms ending in motor rings, the ESP32-S3 module at the front with its antenna past the edge, and the IMU near the center." width="791" height="773" loading="lazy">
-          <figcaption>An early placement in KiCad's 3D view. The ESP32-S3 antenna hangs past the edge, the IMU sits near the center of rotation, and the motors connect at the end of each arm.</figcaption>
-        </figure>
-        <h3>The schematic</h3>
-        <figure class="fc-sch">
-          <a href="img/fc-schematic.png"><img src="img/fc-schematic.png" alt="KiCad schematic of the Sky Epsilon flight controller: ESP32-S3 module, MPU-6050 IMU on I2C, USB-C connector with ESD protection, battery and USB power path, 3.3 V regulator, four MOSFET motor drivers with flyback diodes, battery voltage divider, and status LEDs." width="1352" height="924" loading="lazy"></a>
-          <figcaption>The schematic as of version 1 in KiCad (click to enlarge). Version 2 moves some motor and LED pins and adds debug test pads.</figcaption>
-        </figure>
-        <ul>
-          <li><strong>Brain and sensor.</strong> An ESP32-S3 module reads an MPU-6050 IMU over I2C (10 kΩ pull-ups), with the IMU's interrupt line wired back to the ESP32. A ferrite bead and 10 µF + 0.1 µF capacitors filter the ESP32's 3.3 V supply.</li>
-          <li><strong>Power.</strong> USB-C or the 1S battery feeds the system rail: a Schottky diode passes USB power, and a P-channel MOSFET switches the battery in only when USB is unplugged. A 3.3 V regulator powers the logic, and an 82 kΩ / 82 kΩ divider lets the ESP32 measure battery voltage.</li>
-          <li><strong>Motors.</strong> Four low-side N-channel MOSFETs, driven by ESP32 pins, switch the brushed motors. Each has a 10 kΩ gate pull-down so the motors stay off during boot, and a Schottky flyback diode to catch the motor's voltage spike when it switches off.</li>
-          <li><strong>USB.</strong> The USB-C connector uses 5.1 kΩ resistors on its CC pins to request power, and an ESD protection chip guards the data lines that go to the ESP32's built-in USB for programming.</li>
-        </ul>
-        <h3>Before this</h3>
-        <p>As a systems engineer on the team's fixed-wing autonomous aircraft, I designed and tested fuselage and structural components, and planned the payload layout and vibration-isolating sensor mounts from center-of-gravity analysis.</p>
       </div>
     </div>
   </article>
