@@ -385,7 +385,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
   <!-- EE186 walkie-talkies -->
   <article class="project" id="walkie-talkies">
     <div class="proj-head">
-      <div class="eyebrow">EE 186 final project · Team project with Emily Zhao</div>
+      <div class="eyebrow">EE 186 · Class project</div>
       <h2>Push-to-talk walkie-talkies</h2>
       <div class="proj-sub"><span class="chip built">Complete</span><span>Fall 2026</span></div>
     </div>
@@ -400,7 +400,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
         <p>Two handheld walkie-talkies built on STM32 boards. Hold the button and talk: your voice is recorded and streamed over a 2.4 GHz radio in 32-byte packets while you're still speaking. The other unit chimes and flashes blue, and a tap plays the message. Both boards run the same firmware, so either one can send or receive.</p>
         <figure>
           <a href="img/ee186-walkie-poster.jpg"><img src="img/ee186-walkie-poster.jpg" alt="Project poster: system design from microphone to speaker, the 32-byte packet layout, flowcharts for recording, double buffering, sending and receiving a message, and results with a photo of the two boards and serial output." width="2400" height="1800" loading="lazy"></a>
-          <figcaption>Our project poster (click to enlarge).</figcaption>
+          <figcaption>The project poster (click to enlarge).</figcaption>
         </figure>
         <h3>How it works</h3>
         <ul class="decisions">
@@ -410,7 +410,7 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
           <li><strong>Playback.</strong> The receiver drops each packet into its slot by sequence number, in a buffer pre-filled with silence. On a tap, samples are converted to 16-bit and played through the I2S amp at 8.33 kHz.</li>
         </ul>
         <h3>Turning the ACKs off</h3>
-        <p>We first used the radio's automatic acknowledgements, where the sender retries a packet until the receiver replies. On our boards the replies back to the sender were unreliable: the receiver got the start packet, but the sender never heard back and gave up. We turned acknowledgements off. The start and end packets are now sent five times each, and a lost audio packet just plays as 3.4 ms of silence. In testing, a 2 s message arrived with 600 of 600 packets.</p>
+        <p>I first used the radio's automatic acknowledgements, where the sender retries a packet until the receiver replies. On my boards the replies back to the sender were unreliable: the receiver got the start packet, but the sender never heard back and gave up. I turned acknowledgements off. The start and end packets are now sent five times each, and a lost audio packet just plays as 3.4 ms of silence. In testing, a 2 s message arrived with 600 of 600 packets.</p>
       </div>
     </div>
   </article>
