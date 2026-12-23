@@ -225,7 +225,6 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
       <li><a href="#flight-controller"><span class="idx-title">Custom flight controller for a microdrone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading a team in Stanford's UAV club designing a flight controller PCB that doubles as the drone's frame; version 2 is fully routed.</span></a></li>
       <li><a href="#dropsense"><span class="idx-title">Capacitive sensor boards</span><span class="idx-meta">DropSense · 2026</span><span class="idx-sum">A 1.1 × 0.5 in readout board and probe for DropSense, a spinout from Stanford's Tarpeh Lab, and now an isolated pH sensing front end.</span></a></li>
       <li><a href="#dronehacks"><span class="idx-title">Radar-camera integrated SLAM</span><span class="idx-meta">Stanford DroneHacks · 2026</span><span class="idx-sum">Raw radar capture, power and frame timing for a drone that fuses radar with a camera. 2nd, Most Technically Impressive.</span></a></li>
-      <li><a href="#sky3"><span class="idx-title">Electrical systems for a VTOL drone</span><span class="idx-meta">Stanford UAV club · 2026</span><span class="idx-sum">Leading the electrical sector of the club's fixed-wing VTOL: propulsion, power and redundancy, and avionics.</span></a></li>
       <li><a href="#walkie-talkies"><span class="idx-title">Push-to-talk walkie-talkies</span><span class="idx-meta">EE 186 final project · 2026</span><span class="idx-sum">Two STM32 boards that record your voice, stream it over a 2.4 GHz radio while you talk, and play it back on the other unit.</span></a></li>
       <li><a href="#glove"><span class="idx-title">Gesture-controlled drone camera</span><span class="idx-meta">Independent · 2026</span><span class="idx-sum">A sensor glove that flies a drone, plus a computer-vision mode.</span></a></li>
       <li><a href="#bare-metal"><span class="idx-title">Bare-metal RISC-V system</span><span class="idx-meta">CS107E · 2026</span><span class="idx-sum">Drivers, a memory allocator, and an interrupt-driven console with no operating system.</span></a></li>
@@ -381,34 +380,6 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
         <h3>Giving every frame an accurate time</h3>
         <p>Fusion only works if every reading has an accurate time, and the radar's USB data arrived about 15 ms after each frame started. The final method uses the raw data stream itself: each frame is stamped when its first network packet reaches the Jetson. Because the radar starts frames at a very steady period (49.998 ms), a straight-line fit through those stamps removes the packet-to-packet jitter, and subtracting a fixed delay of about 0.1 ms gives the frame start. Python scripts check every recording for missed frames, the frame period and jitter.</p>
         <p><strong>What I tried first.</strong> I added one line to TI's radar firmware so the frame-start interrupt toggled the pin driving LED D7, and wired that pad to a GPIO pin that logged each edge. It measured frame starts to about 12 µs jitter across 1,202 frames with none missed, but the D7 pad is tiny and tore off the board twice, so it wasn't reliable enough to fly.</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- Sky 3 VTOL -->
-  <article class="project" id="sky3">
-    <div class="proj-head">
-      <div class="eyebrow">Stanford UAV Club · Skyrunners · Sky 3</div>
-      <h2>Electrical systems for a fixed-wing VTOL drone</h2>
-      <div class="proj-sub"><span class="chip wip">Planning</span><span>Electrical Lead · Fall 2026 – present</span></div>
-    </div>
-    <div class="proj-body">
-      <dl class="spec">
-        <div><dt>Role</dt><dd>Electrical lead, overseeing three sub-teams</dd></div>
-        <div><dt>Aircraft</dt><dd>Fixed-wing VTOL: four lift motors plus a forward motor, tilt-rotor under study</dd></div>
-        <div><dt>Avionics</dt><dd>ArduPilot flight controller, RC and telemetry links, GPS and compass, airspeed sensor</dd></div>
-      </dl>
-      <div class="story">
-        <p>Sky 3 is the club's next aircraft: a fixed-wing drone that takes off and lands vertically on lift motors, then cruises on its wing. I lead its electrical sector, splitting the work into three sub-teams that each end the winter with hardware, test data, and a decision the rest of the team can build on.</p>
-        <p>I coordinate with the mechanical and software teams on airframe integration, the tilt-rotor design, and communications for flying several drones at once.</p>
-        <h3>The three sub-teams</h3>
-        <ul class="decisions">
-          <li><strong>Propulsion trade study.</strong> Size the lift and cruise motors, props, ESCs, and battery from the takeoff weight, aiming for about 2:1 thrust-to-weight in hover with margin for a motor failure, gusts, and battery sag. Test the top two options on a thrust stand and hand over an exact parts list.</li>
-          <li><strong>Power distribution, safety, and redundancy.</strong> Design the power system from one battery to every motor, servo, and the flight controller, with diode-OR backup power for the flight controller and a kill switch. Run all four lift motors on a rig for up to 20 hours with automatic over-temperature and over-current cut-off, and inject faults on purpose: a cut ESC, a brownout, a pulled connector.</li>
-          <li><strong>Avionics.</strong> Choose and lay out the flight controller, radios, GPS, and airspeed sensor, then install and ground-test them. Antennas stay out of carbon-fiber sections, which block radio, and the GPS and compass stay away from high-current wiring. Every output gets mapped and both radio links get range-tested.</li>
-        </ul>
-        <h3>Failsafes</h3>
-        <p>The power sub-team writes a failsafe table covering RC loss, telemetry loss, low battery, and GPS loss, each with an agreed response in both hover and cruise, then sets those failsafes on the flight controller before handing it to a pilot with a pre-flight checklist.</p>
       </div>
     </div>
   </article>
