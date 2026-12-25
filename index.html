@@ -142,9 +142,9 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 <main id="home">
   <section class="wrap hero" id="home-top">
     <div>
-      <h1>I build drones from the <em>circuit board</em> up.</h1>
-      <p>Stanford EE, class of 2029. I design small circuit boards and write the low-level code that makes them fly, sense and talk.</p>
-      <div class="cta"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#contact">Get in touch</a></div>
+      <h1>Where hardware <em>meets code</em>.</h1>
+      <p>Hi there! My name is Nancy and I'm an EE undergrad at Stanford. I love to design circuit boards, write the low-level code for them, and take on personal projects. I'm interested in the areas of embedded systems and firmware.</p>
+      <div class="cta"><a class="btn" href="#projects">See projects</a><a class="btn alt" href="#about">About me</a><a class="btn alt" href="#contact">Get in touch</a></div>
     </div>
     <div class="board">
       <svg viewBox="0 0 620 400" role="group" aria-label="Skill pads: click one to highlight the projects that use it"><g id="chipBoard"></g></svg>
@@ -166,7 +166,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
     <div class="grid">
       <div>
         <h2>About me</h2>
-        <p>I'm an electrical engineering student at Stanford, class of 2029. I like the whole path from a schematic to something that works in the real world: picking parts, laying out the board, writing the firmware and debugging it on the bench.</p>
+        <p>I'm an electrical engineering undergrad at Stanford. I like the whole path from a schematic to something that works in the real world: picking parts, laying out the board, writing the firmware and debugging it on the bench.</p>
         <p>Right now I lead the Skyrunners team in Stanford's UAV club, design sensor boards at DropSense, and start as an electrical engineering intern at Sekai Electronics in January.</p>
       </div>
       <div class="exp">
@@ -249,7 +249,7 @@ const TERMS=["Fall 2026","Summer 2026","Spring 2026"];
  let defs="",use="",sig="",pins="";
  pads.forEach((d,i)=>{const cx=d.s<0?225:395,mx=d.s<0?150:470;defs+=`<path id="pp${i}" d="M${cx} ${d.pin} H${mx} L${d.p[0]-40*d.s} ${d.p[1]} H${d.p[0]}"/>`;use+=`<use href="#pp${i}" class="tr" data-k="${d.k}"/>`;sig+=`<use href="#pp${i}" class="sig" data-k="${d.k}"/>`});
  for(let i=0;i<6;i++){const y=130+i*28;pins+=`<rect class="pin" x="225" y="${y}" width="10" height="8" rx="2"/><rect class="pin" x="385" y="${y}" width="10" height="8" rx="2"/>`}
- $("chipBoard").innerHTML=`<defs>${defs}</defs>${use}${sig}<g><rect x="235" y="110" width="150" height="180" rx="14" fill="#151f19" stroke="#4d6b58" stroke-width="2"/>${pins}<text class="silk" x="310" y="196" text-anchor="middle" font-size="27" font-weight="600">Nancy Zou</text><text class="silk" x="310" y="222" text-anchor="middle" font-size="13" opacity=".75">EE · Stanford · 2029</text><circle cx="252" cy="127" r="5" fill="#a9b0a0"/></g>`+pads.map(d=>`<g class="padbtn" data-k="${d.k}" tabindex="0" role="button" aria-label="Show ${d.k} projects"><circle cx="${d.p[0]}" cy="${d.p[1]}" r="19"/><text x="${d.p[0]}" y="${d.p[1]-30}" text-anchor="middle">${d.k}</text></g>`).join("")})();
+ $("chipBoard").innerHTML=`<defs>${defs}</defs>${use}${sig}<g><rect x="235" y="110" width="150" height="180" rx="14" fill="#151f19" stroke="#4d6b58" stroke-width="2"/>${pins}<text class="silk" x="310" y="196" text-anchor="middle" font-size="27" font-weight="600">Nancy Zou</text><text class="silk" x="310" y="222" text-anchor="middle" font-size="13" opacity=".75">EE undergrad · Stanford</text><circle cx="252" cy="127" r="5" fill="#a9b0a0"/></g>`+pads.map(d=>`<g class="padbtn" data-k="${d.k}" tabindex="0" role="button" aria-label="Show ${d.k} projects"><circle cx="${d.p[0]}" cy="${d.p[1]}" r="19"/><text x="${d.p[0]}" y="${d.p[1]-30}" text-anchor="middle">${d.k}</text></g>`).join("")})();
 
 /* strip + timeline */
 $("strip").innerHTML=`<span class="lab">Skills:</span>`+SK.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><i></i>${k}</button>`).join("")+`<span class="count" id="count" aria-live="polite">${P.length} projects</span>`;
