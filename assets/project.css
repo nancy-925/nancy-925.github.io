@@ -170,3 +170,5 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 @media(max-width:760px){.flow{grid-template-columns:minmax(0,1fr)}.flow .fa{justify-self:center;transform:rotate(90deg);line-height:1}}
 .diagram .dcap{background:#d3e6cc}
 .diagram .dcap p{color:#4f6352}
+.cards.green{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.cards b{line-height:1.2}.cards .k{display:block;line-height:1.35;margin-bottom:6px}
