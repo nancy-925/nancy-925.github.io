@@ -241,6 +241,7 @@ const P=[
  res:"Playable, with a high score that carries across rounds. I debugged it with UART prints between every step.",
  gal:[["mango-run-player.jpg","A test run: jumping in real life to clear a cactus on screen."]],vid:"mango-run-player.mp4"}
 ];
+const LIVE=["glove"];
 const TERMS=["Fall 2026","Summer 2026","Spring 2026"];
 
 /* chip board */
@@ -253,7 +254,7 @@ const TERMS=["Fall 2026","Summer 2026","Spring 2026"];
 
 /* strip + timeline */
 $("strip").innerHTML=`<span class="lab">Skills:</span>`+SK.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><i></i>${k}</button>`).join("")+`<span class="count" id="count" aria-live="polite">${P.length} projects</span>`;
-const card=p=>`<a class="card" href="projects.html#${p.old}" data-k="${p.k.join("|")}"><div class="th">${p.nos?`<div class="nos">RISC-V<br>no OS</div>`:`<img src="${("img/"+p.img).replace("img/../","")}" alt="" loading="lazy">`}</div><div><span class="w">${p.w}</span>${p.now?`<span class="now">Ongoing</span>`:""}<h4>${p.t}</h4><p>${p.short}</p><div class="chips">${p.k.map(k=>`<span data-k="${k}">${k}</span>`).join("")}</div></div></a>`;
+const card=p=>`<a class="card" href="${LIVE.includes(p.id)?`p/${p.id}.html`:`projects.html#${p.old}`}" data-k="${p.k.join("|")}"><div class="th">${p.nos?`<div class="nos">RISC-V<br>no OS</div>`:`<img src="${("img/"+p.img).replace("img/../","")}" alt="" loading="lazy">`}</div><div><span class="w">${p.w}</span>${p.now?`<span class="now">Ongoing</span>`:""}<h4>${p.t}</h4><p>${p.short}</p><div class="chips">${p.k.map(k=>`<span data-k="${k}">${k}</span>`).join("")}</div></div></a>`;
 $("fcards").innerHTML=P.filter(p=>p.feat).map(p=>card(p).replace('class="card"','class="card feat"').replace('loading="lazy"','loading="eager"')).join("");
 $("terms").innerHTML=TERMS.map(t=>`<section class="term" data-t="${t}"><h3>${t}<small></small></h3><div class="cards">${P.filter(p=>p.term===t&&!p.feat).map(card).join("")}</div></section>`).join("");
 
