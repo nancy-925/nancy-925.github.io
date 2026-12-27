@@ -147,10 +147,11 @@ function init() {
   const lvl = 0, fwd = -0.6, back = 0.55, left = 0.6, right = -0.6;
   const G = [
     { name: "ground", steps: [
-      ["Open palm", "On the ground: calibrating", OPEN, lvl, 0, { y: GROUND_Y }, 1.6],
+      ["Start with a fist", "Waiting on the ground", FIST, lvl, 0, { y: GROUND_Y }, 1.4],
+      ["Open to a palm", "Calibrating the wrist sensor", OPEN, lvl, 0, { y: GROUND_Y }, 1.3],
       ["Open palm", "Takes off", OPEN, lvl, 0, { y: HOME.y }, 2.2],
-      ["Open palm", "Hovering", OPEN, lvl, 0, { y: HOME.y }, 1.2],
-      [null, null, OPEN, lvl, 0, { y: GROUND_Y, snap: true }, 0.01]] },
+      ["Open palm", "Hovering", OPEN, lvl, 0, { y: HOME.y }, 1.0],
+      [null, null, FIST, lvl, 0, { y: GROUND_Y, snap: true }, 0.01]] },
     { name: "tilt", steps: [
       ["Open palm, tilt forward", "Climbs", OPEN, fwd, 0, { y: HOME.y + 0.9 }, 2],
       ["Open palm, tilt back", "Descends", OPEN, back, 0, { y: HOME.y - 0.6 }, 2],
