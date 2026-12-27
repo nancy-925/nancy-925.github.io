@@ -208,3 +208,5 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 .journey b{font-family:Fredoka;font-weight:600;font-size:18px;line-height:1.2}
 .journey span{color:var(--soft);font-size:14.5px;line-height:1.45}
 @media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}.journey li{padding:0 0 18px 34px}.journey li::before{top:2px}.journey li::after{top:2px;left:7px;right:auto;width:4px;height:100%}}
+.fixes{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.fixes p{grid-template-columns:minmax(0,1fr);gap:2px}
