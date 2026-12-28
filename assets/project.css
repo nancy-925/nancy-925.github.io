@@ -259,3 +259,4 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 .journey li.next::before{background:var(--bg3);border:3px solid var(--trace);box-sizing:border-box}
 .journey li.next b{color:var(--soft)}
 .fixes.n3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.journey{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}@media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}}
