@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nancy Zou · Electrical Engineering, Stanford</title>
-<meta name="description" content="Nancy Zou, Stanford electrical engineering: a structural drone flight controller, capacitive sensor boards, radar on drones, and bare-metal RISC-V projects.">
+<meta name="description" content="Nancy Zou, electrical engineering undergrad at Stanford. Circuit boards, and the firmware that makes them work.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nancy-925.github.io/">
+<meta property="og:title" content="Nancy Zou · Electrical Engineering, Stanford">
+<meta property="og:description" content="Circuit boards, and the firmware that makes them work.">
+<meta property="og:image" content="https://nancy-925.github.io/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 @font-face{font-family:Fredoka;src:url(fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dmsans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
@@ -131,6 +140,9 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 .note{font-size:13px;color:var(--soft)}
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:560px){.strip{position:static;flex-wrap:wrap;overflow:visible;gap:7px}.strip button{min-height:34px;font-size:13.5px;padding:4px 11px 4px 7px;gap:6px}.strip button i{width:13px;height:13px;border-width:2.5px}.strip .count{width:100%;margin-left:2px;font-size:13.5px}}
+.links{flex-wrap:wrap}
+@media(max-width:560px){footer .links{gap:8px}footer .links .btn{padding:10px 16px;font-size:15px;min-height:0}}
 </style>
 </head>
 <body>
@@ -152,7 +164,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
   </section>
 
   <section class="wrap projects" id="projects">
-    <div class="phead"><h2>Projects</h2><a class="note" href="projects.html">Tap a card for the full story · or read every write-up</a></div>
+    <div class="phead"><h2>Projects</h2><span class="note">Tap a card for the full story</span></div>
     <div class="strip" id="strip" role="group" aria-label="Filter projects by skill"></div>
     <section class="featured" id="featured"><h3 class="fh">Featured<small></small></h3><div class="fcards" id="fcards"></div></section>
     <h3 class="fh">More projects <small class="always">newest first</small></h3>
@@ -166,15 +178,15 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
     <div class="grid">
       <div>
         <h2>About me</h2>
-        <p>I'm an electrical engineering undergrad at Stanford. I like the whole path from a schematic to something that works in the real world: picking parts, laying out the board, writing the firmware and debugging it on the bench.</p>
+        <p>I'm an electrical engineering undergrad at Stanford. I like the whole path from a schematic to something that works in the real world, from picking parts and laying out the board to writing the firmware and debugging it on the bench.</p>
         <p>Right now I lead the Skyrunners team in Stanford's UAV club, and start as an electrical engineering intern at Sekai Electronics in January. Before that, I designed sensor boards at DropSense.</p>
       </div>
       <div class="exp">
         <div><span>Jan 2027 – </span><b>Sekai Electronics</b><p>Electrical engineering intern.</p></div>
         <div><span>Spring 2026 – Dec 2026</span><b>DropSense</b><p>Electrical engineering intern at a spinout from Stanford's Tarpeh Lab, designing sensor electronics.</p></div>
         <div><span>Sep 2025 – now</span><b>Stanford UAV club</b><p>Systems engineer, then technical lead of the Skyrunners team since October 2026.</p></div>
-        <div><span>2022 – 2025</span><b>University of Washington</b><p>Research assistant to Prof. Wei-Chih Wang: simulated metamaterials and built a fiber-optic Fabry–Pérot interferometer.</p></div>
-        <div><span>2023 – now</span><b>MIT THINK finalist</b><p>A low-cost ballistic backpack insert that uses its geometry to dissipate impact; live-fire tested with a police department.</p></div>
+        <div><span>2022 – 2025</span><b>University of Washington</b><p>Research assistant to Prof. Wei-Chih Wang. I simulated metamaterials and built a fiber-optic Fabry–Pérot interferometer.</p></div>
+        <div><span>2023 – now</span><b>MIT THINK finalist</b><p>A low-cost ballistic backpack insert that uses its geometry to dissipate impact, live-fire tested with a police department.</p></div>
       </div>
     </div>
     <div class="tools">
@@ -189,7 +201,7 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
 
 <footer id="contact"><div class="wrap">
   <div><h2>Let's talk</h2><span class="note" id="mailNote">nzou@stanford.edu</span></div>
-  <div class="links"><button class="btn" id="copyMail" type="button">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/nancy-zou/">LinkedIn</a></div>
+  <div class="links"><button class="btn" id="copyMail" type="button">Copy email</button><a class="btn alt" href="https://www.linkedin.com/in/nancy-zou/">LinkedIn</a><a class="btn alt" href="https://github.com/nancy-925">GitHub</a></div>
 </div></footer>
 
 <script>
@@ -198,13 +210,13 @@ const $=id=>document.getElementById(id);
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const SK=["Drones","Firmware","Sensing","PCB design","Bare metal","Wireless"];
 const P=[
-{id:"sky-epsilon",old:"flight-controller",term:"Fall 2026",now:true,feat:true,t:"Sky Epsilon flight controller",w:"Oct 2026 – now · Stanford UAV club",short:"A micro drone whose circuit board is its frame. I lead the team; version 2 is fully routed and ordering next.",k:["Drones","PCB design","Sensing"],img:"fc-v2-3d-top.jpg",
+{id:"sky-epsilon",old:"flight-controller",term:"Fall 2026",now:true,feat:true,t:"Sky Epsilon flight controller",w:"Oct 2026 – now · Stanford UAV club",short:"A micro drone whose circuit board is its frame. I lead the team, and version 2 is fully routed and ordering next.",k:["Drones","PCB design","Sensing"],img:"fc-v2-3d-top.jpg",
  lede:"I lead the Skyrunners team in Stanford's UAV club, building a micro drone whose custom flight controller PCB doubles as the frame. The motors mount straight into the board's arms, so there's no separate frame to build or carry.",
  prob:"A tiny drone has almost no room or weight to spare, so one board has to hold the brain, the motion sensor, the motor drivers and the power circuit, and also be the frame.",
  built:["ESP32-S3 brain with an MPU-6050 motion sensor on I2C","Four MOSFET motor drivers sized for 2–3 A coreless motors","USB-C or 1S LiPo power path and a 3.3 V regulator","A 4-layer layout I placed by hand"],
  res:"Version 2 is fully routed with zero design-rule errors. Next: pick the battery, finish part numbers and order assembled boards.",
  stats:[["4","copper layers"],["0","design-rule errors"],["5","debug test pads"]],board:true},
-{id:"dropsense",old:"dropsense",term:"Spring 2026",feat:true,t:"Capacitive sensor boards",w:"Spring – Dec 2026 · DropSense",short:"Sensor electronics for a Stanford lab spinout: a 1.1 × 0.5 in readout board and probe that sense nitrogen in wastewater.",k:["PCB design","Sensing"],img:"readout-board.png",
+{id:"dropsense",old:"dropsense",term:"Spring 2026",feat:true,t:"Capacitive sensor boards",w:"Spring – Dec 2026 · DropSense",short:"Sensor electronics for a Stanford lab spinout. A 1.1 × 0.5 in readout board and probe that sense nitrogen in wastewater.",k:["PCB design","Sensing"],img:"readout-board.png",
  lede:"DropSense, a spinout from Stanford's Tarpeh Lab, is building a small, low-cost sensor for nitrogen in wastewater. I design the electronics that turn the sensor's capacitance into a number a microcontroller can read.",
  prob:"Tiny capacitance changes at the probe have to become clean numbers, and any stray capacitance on the board shows up as offset and noise.",
  built:["A 1.1 × 0.5 in readout board: LC tank per channel and a capacitance-to-digital converter on I2C","A two-electrode probe board","A pogo-pin fixture so sensor strips swap in seconds without soldering"],
@@ -248,7 +260,7 @@ const TERMS=["Fall 2026","Summer 2026","Spring 2026"];
 
 /* strip + timeline */
 $("strip").innerHTML=`<span class="lab">Skills:</span>`+SK.map(k=>`<button type="button" aria-pressed="false" data-k="${k}"><i></i>${k}</button>`).join("")+`<span class="count" id="count" aria-live="polite">${P.length} projects</span>`;
-const card=p=>`<a class="card" href="${LIVE.includes(p.id)?`p/${p.id}.html`:`projects.html#${p.old}`}" data-k="${p.k.join("|")}"><div class="th">${p.nos?`<div class="nos">RISC-V<br>no OS</div>`:`<img src="${("img/"+p.img).replace("img/../","")}" alt="" loading="lazy">`}</div><div><span class="w">${p.w}</span>${p.now?`<span class="now">Ongoing</span>`:""}<h4>${p.t}</h4><p>${p.short}</p><div class="chips">${p.k.map(k=>`<span data-k="${k}">${k}</span>`).join("")}</div></div></a>`;
+const card=p=>`<a class="card" href="${LIVE.includes(p.id)?`p/${p.id}.html`:`#projects`}" data-k="${p.k.join("|")}"><div class="th">${p.nos?`<div class="nos">RISC-V<br>no OS</div>`:`<img src="${("img/"+p.img).replace("img/../","")}" alt="${p.t}" loading="lazy">`}</div><div><span class="w">${p.w}</span>${p.now?`<span class="now">Ongoing</span>`:""}<h4>${p.t}</h4><p>${p.short}</p><div class="chips">${p.k.map(k=>`<span data-k="${k}">${k}</span>`).join("")}</div></div></a>`;
 $("fcards").innerHTML=P.filter(p=>p.feat).map(p=>card(p).replace('class="card"','class="card feat"').replace('loading="lazy"','loading="eager"')).join("");
 $("terms").innerHTML=TERMS.map(t=>`<section class="term" data-t="${t}"><h3>${t}<small></small></h3><div class="cards">${P.filter(p=>p.term===t&&!p.feat).map(card).join("")}</div></section>`).join("");
 
