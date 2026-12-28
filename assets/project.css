@@ -260,3 +260,9 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 .journey li.next b{color:var(--soft)}
 .fixes.n3{grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
 .journey{grid-template-columns:repeat(var(--n,6),minmax(0,1fr))}@media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr)}}
+.award{display:flex;align-items:center;gap:20px;background:#d9a35a;color:#26392f;border-radius:20px;padding:20px 26px;margin:0 0 26px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.award svg{width:56px;height:56px;flex:none}
+.award b{display:block;font-family:Fredoka,sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.15;font-weight:600}
+.award .aw-k{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
+.award .aw-t{display:block;font-size:15px;margin-top:4px;opacity:.85}
+@media(max-width:600px){.award{padding:16px 18px;gap:14px}.award svg{width:42px;height:42px}}
