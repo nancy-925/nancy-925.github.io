@@ -167,11 +167,11 @@ footer .links{display:flex;gap:10px;flex-wrap:wrap}
       <div>
         <h2>About me</h2>
         <p>I'm an electrical engineering undergrad at Stanford. I like the whole path from a schematic to something that works in the real world: picking parts, laying out the board, writing the firmware and debugging it on the bench.</p>
-        <p>Right now I lead the Skyrunners team in Stanford's UAV club, design sensor boards at DropSense, and start as an electrical engineering intern at Sekai Electronics in January.</p>
+        <p>Right now I lead the Skyrunners team in Stanford's UAV club, and start as an electrical engineering intern at Sekai Electronics in January. Before that, I designed sensor boards at DropSense.</p>
       </div>
       <div class="exp">
         <div><span>Jan 2027 – </span><b>Sekai Electronics</b><p>Electrical engineering intern.</p></div>
-        <div><span>Spring 2026 – now</span><b>DropSense</b><p>Electrical engineering intern at a spinout from Stanford's Tarpeh Lab, designing sensor electronics.</p></div>
+        <div><span>Spring 2026 – Dec 2026</span><b>DropSense</b><p>Electrical engineering intern at a spinout from Stanford's Tarpeh Lab, designing sensor electronics.</p></div>
         <div><span>Sep 2025 – now</span><b>Stanford UAV club</b><p>Systems engineer, then technical lead of the Skyrunners team since October 2026.</p></div>
         <div><span>2022 – 2025</span><b>University of Washington</b><p>Research assistant to Prof. Wei-Chih Wang: simulated metamaterials and built a fiber-optic Fabry–Pérot interferometer.</p></div>
         <div><span>2023 – now</span><b>MIT THINK finalist</b><p>A low-cost ballistic backpack insert that uses its geometry to dissipate impact; live-fire tested with a police department.</p></div>
@@ -204,7 +204,7 @@ const P=[
  built:["ESP32-S3 brain with an MPU-6050 motion sensor on I2C","Four MOSFET motor drivers sized for 2–3 A coreless motors","USB-C or 1S LiPo power path and a 3.3 V regulator","A 4-layer layout I placed by hand"],
  res:"Version 2 is fully routed with zero design-rule errors. Next: pick the battery, finish part numbers and order assembled boards.",
  stats:[["4","copper layers"],["0","design-rule errors"],["5","debug test pads"]],board:true},
-{id:"dropsense",old:"dropsense",term:"Spring 2026",now:true,feat:true,t:"Capacitive sensor boards",w:"Spring 2026 – now · DropSense",short:"Sensor electronics for a Stanford lab spinout: a 1.1 × 0.5 in readout board and probe that sense nitrogen in wastewater, with isolated pH sensing in progress.",k:["PCB design","Sensing"],img:"readout-board.png",
+{id:"dropsense",old:"dropsense",term:"Spring 2026",feat:true,t:"Capacitive sensor boards",w:"Spring – Dec 2026 · DropSense",short:"Sensor electronics for a Stanford lab spinout: a 1.1 × 0.5 in readout board and probe that sense nitrogen in wastewater, with isolated pH sensing in progress.",k:["PCB design","Sensing"],img:"readout-board.png",
  lede:"DropSense, a spinout from Stanford's Tarpeh Lab, is building a small, low-cost sensor for nitrogen in wastewater. I design the electronics that turn the sensor's capacitance into a number a microcontroller can read.",
  prob:"Tiny capacitance changes at the probe have to become clean numbers, and any stray capacitance on the board shows up as offset and noise.",
  built:["A 1.1 × 0.5 in readout board: LC tank per channel and a capacitance-to-digital converter on I2C","A two-electrode probe board","A pogo-pin fixture so sensor strips swap in seconds without soldering"],
