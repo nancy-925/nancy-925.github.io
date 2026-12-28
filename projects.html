@@ -229,7 +229,6 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
       <li><a href="#walkie-talkies"><span class="idx-title">Push-to-talk walkie-talkies</span><span class="idx-meta">EE 186 final project · 2026</span><span class="idx-sum">Two STM32 boards that record your voice, stream it over a 2.4 GHz radio while you talk, and play it back on the other unit.</span></a></li>
       <li><a href="#glove"><span class="idx-title">Gesture-controlled drone camera</span><span class="idx-meta">Independent · 2026</span><span class="idx-sum">A sensor glove that flies a drone, plus a computer-vision mode.</span></a></li>
       <li><a href="#bare-metal"><span class="idx-title">Bare-metal RISC-V system</span><span class="idx-meta">CS107E · 2026</span><span class="idx-sum">Drivers, a memory allocator, and an interrupt-driven console with no operating system.</span></a></li>
-      <li><a href="#mango-run"><span class="idx-title">mango-run</span><span class="idx-meta">CS107E final project · 2026</span><span class="idx-sum">A side-scrolling game on the Mango Pi that you play by physically jumping, read through an accelerometer.</span></a></li>
     </ol>
   </nav>
 
@@ -501,112 +500,6 @@ footer { color: var(--muted); font-size: 13px; font-family: var(--font-mono); }
           <li>Wrote a PS/2 keyboard driver that decodes raw scancodes, including make/break codes and modifier keys.</li>
           <li>Built a shell with line editing and a framebuffer graphics console, then tied everything into one interrupt-driven system with a ring buffer so no keystrokes are dropped.</li>
         </ul>
-      </div>
-    </div>
-  </article>
-
-  <!-- mango-run -->
-  <article class="project" id="mango-run">
-    <div class="proj-head">
-      <div class="eyebrow">CS107E final project · Mango Pi, no operating system</div>
-      <h2>mango-run</h2>
-      <div class="proj-sub"><span class="chip built">Playable</span><span>Spring 2026</span></div>
-    </div>
-    <div class="proj-body">
-      <dl class="spec">
-        <div><dt>Board</dt><dd>Mango Pi MQ-Pro (RISC-V)</dd></div>
-        <div><dt>Input</dt><dd>MPU-6050 accelerometer over bit-banged I2C at 400 kHz, read every frame</dd></div>
-        <div><dt>Display</dt><dd>640 × 480 double-buffered framebuffer over HDMI</dd></div>
-        <div><dt>Built on</dt><dd>My own graphics and framebuffer libraries from the course</dd></div>
-        <div><dt>Language</dt><dd>C</dd></div>
-      </dl>
-      <div class="story">
-        <p>A pixel-art runner inspired by the offline dinosaur game, built on the graphics library I wrote during CS107E. You play it with your body instead of a keyboard: in the final version, you strap the box with the accelerometer to your body, and a real jump makes the runner jump over a cactus. Mangos float overhead as collectibles, the high score carries across rounds, and hitting a cactus brings up a game-over screen that holds for five seconds before the next round starts.</p>
-
-        <div class="demo-grid">
-          <figure>
-            <video src="media/mango-run-player.mp4" poster="media/mango-run-player.jpg" width="720" height="1054" muted loop playsinline autoplay controls preload="metadata" aria-label="Nancy holding the accelerometer controller and jumping in front of the monitor while the game runs."></video>
-            <figcaption>A test run: jumping in real life to clear a cactus on screen, holding the purple box with the accelerometer. In the final version, the box straps onto your body.</figcaption>
-          </figure>
-          <figure>
-            <video src="media/mango-run-screen.mp4" poster="media/mango-run-screen.jpg" width="720" height="626" muted loop playsinline autoplay controls preload="metadata" aria-label="Close-up of the monitor: the runner moves along the ground line as cacti and mangos scroll in, with the score counting up in the corner."></video>
-            <figcaption>On screen: the runner, cacti, and mangos scroll by as the score climbs past the high score.</figcaption>
-          </figure>
-        </div>
-
-        <figure class="sprites">
-          <div class="sprite-row" id="sprite-row" role="img" aria-label="The game's three sprites drawn from their pixel maps: the runner, a green cactus, and an orange mango with a leaf."></div>
-          <figcaption>The sprites, drawn on this page straight from the pixel maps and palettes in game.c. In the game each cell is a 4 × 4 block.</figcaption>
-        </figure>
-
-        <h3>How it works</h3>
-        <ul class="decisions">
-          <li>Sprites are small palette-indexed maps (8 × 8 for the runner, 7 × 10 for a cactus) drawn as scaled rectangles, with index 0 left transparent.</li>
-          <li>Each frame reads the accelerometer, applies gravity and the jump velocity, scrolls and spawns obstacles from fixed-size pools, redraws into the back buffer, and swaps it to the screen. A timer holds every frame to the same length.</li>
-          <li>Collision detection reads pixels out of the framebuffer: for each solid pixel of the runner, it checks the pixel one step ahead for cactus green.</li>
-          <li>A detected jump is latched until the runner lands, so one real jump produces exactly one jump on screen.</li>
-        </ul>
-
-        <h3>Debugging it</h3>
-        <p>Most of the work was bringing it up on bare metal, where a crash just leaves the board blinking. I traced faults with UART prints between each step. That turned up peripherals set up in the wrong order, a collision check reading the wrong buffer after a swap, and a loop that was quietly clearing cactus slots so only two ever appeared.</p>
-
-        <div class="code-block">
-          <div class="code-label">game.c · moving and spawning obstacles</div>
-<pre><code><span class="c">// advances all obstacles, removes ones that go off screen, and spawns
-// new cacti and mangos at their respective rates</span>
-static void update_world() {
-    for (int i = 0; i &lt; MAX_CACTI; i++) {          <span class="c">// move cacti</span>
-        if (!cacti[i].on_screen) continue;
-        cacti[i].x -= world_speed;
-        if (cacti[i].x &lt; CACTUS_W * -1) {           <span class="c">// off screen</span>
-            cacti[i].on_screen = false;
-        }
-    }
-    for (int i = 0; i &lt; MAX_MANGOS; i++) {         <span class="c">// move mangos</span>
-        if (!mangos[i].on_screen) continue;
-        mangos[i].x -= world_speed;
-        if (mangos[i].x &lt; MANGO_W * -1) {
-            mangos[i].on_screen = false;
-        }
-    }
-    if (frame_counter % CACTI_RATE == 0) {         <span class="c">// spawn a cactus into a free slot</span>
-        for (int i = 0; i &lt; MAX_CACTI; i++) {
-            if (!cacti[i].on_screen) {
-                cacti[i].x = SCREEN_W;
-                cacti[i].on_screen = true;
-                break;
-            }
-        }
-    }
-    if (frame_counter % MANGO_RATE == 0) {         <span class="c">// spawn a mango into a free slot</span>
-        for (int i = 0; i &lt; MAX_MANGOS; i++) {
-            if (!mangos[i].on_screen) {
-                mangos[i].x = SCREEN_W;
-                mangos[i].on_screen = true;
-                break;
-            }
-        }
-    }
-}</code></pre>
-        </div>
-
-        <div class="code-block">
-          <div class="code-label">game.c · drawing a sprite from its map</div>
-<pre><code><span class="c">// draws a sprite with a scale at px, py by iterating over a sprite map
-// and drawing the colors in the corresponding palette</span>
-static void draw_sprite(int px, int py, const unsigned char *sprite,
-                        int rows, int cols, const color_t *palette) {
-    for (int r = 0; r &lt; rows; r++) {
-        for (int c = 0; c &lt; cols; c++) {
-            unsigned char index = sprite[r * cols + c];
-            if (index != 0) {
-                gl_draw_rect(px + c * SCALE, py + r * SCALE,
-                             SCALE, SCALE, palette[index]);
-            }
-        }
-    }
-}</code></pre>
-        </div>
       </div>
     </div>
   </article>

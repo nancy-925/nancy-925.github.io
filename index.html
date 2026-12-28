@@ -234,14 +234,8 @@ const P=[
  prob:"Start from blinking LEDs in assembly and end with a usable system, where every driver and library is my own code.",
  built:["GPIO through memory-mapped registers in RISC-V assembly","A heap allocator with red zones that catch overflows, plus a stack backtrace","A PS/2 keyboard driver and a shell with a framebuffer graphics console","One interrupt-driven system with a ring buffer so no keystrokes are dropped"],
  res:"A complete keyboard-driven shell with graphics, all running on bare metal."},
-{id:"mango-run",old:"mango-run",term:"Spring 2026",t:"mango-run",w:"Spring 2026 · CS107E final project",short:"A side-scroller you play by physically jumping, on bare metal.",k:["Firmware","Bare metal","Sensing"],img:"../media/mango-run-screen.jpg",
- lede:"A pixel-art runner built on the graphics library I wrote in CS107E. You play with your body: strap on the accelerometer box, and a real jump makes the runner jump.",
- prob:"Read an accelerometer, run game physics and redraw the screen every frame, with no operating system to help when something crashes.",
- built:["An MPU-6050 read over bit-banged I2C at 400 kHz every frame","A double-buffered 640 × 480 framebuffer and palette-indexed sprites","Pixel-based collision detection and a jump latch so one real jump is exactly one jump"],
- res:"Playable, with a high score that carries across rounds. I debugged it with UART prints between every step.",
- gal:[["mango-run-player.jpg","A test run: jumping in real life to clear a cactus on screen."]],vid:"mango-run-player.mp4"}
 ];
-const LIVE=["glove","walkie","sky-epsilon","dropsense"];
+const LIVE=["glove","walkie","sky-epsilon","dropsense","radar","bare-metal"];
 const TERMS=["Fall 2026","Summer 2026","Spring 2026"];
 
 /* chip board */
