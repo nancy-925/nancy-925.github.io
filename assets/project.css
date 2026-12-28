@@ -280,3 +280,8 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 .pwrow{display:block;max-width:520px;margin:0 auto}
 .pwrow .pwtxt{margin-top:12px;font-size:15px;line-height:1.55}
 @media(max-width:560px){footer .links{gap:8px;flex-wrap:wrap}footer .links .btn{padding:10px 16px;font-size:15px;min-height:0}}
+.try{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 14px;font-size:15px;color:var(--cream,#f1ead8);line-height:1.45}
+.try b{flex:none;background:#d9a35a;color:#26392f;font-family:Fredoka,sans-serif;font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:3px 11px}
+.diagram .try{margin:0 0 12px}
+a.ds{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#d9a35a;text-decoration-thickness:2px;text-underline-offset:3px}
+a.ds:hover{color:#d9a35a}
