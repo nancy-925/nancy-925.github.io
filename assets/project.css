@@ -266,3 +266,11 @@ input[type=range]{width:100%;accent-color:var(--cu);height:40px}
 .award .aw-k{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-bottom:2px}
 .award .aw-t{display:block;font-size:15px;margin-top:4px;opacity:.85}
 @media(max-width:600px){.award{padding:16px 18px;gap:14px}.award svg{width:42px;height:42px}}
+.subh{font-family:Fredoka,sans-serif;font-weight:600;font-size:20px;margin:26px 0 12px;color:var(--cream,#f4efe2)}
+.award{background:transparent;color:inherit;border:1.5px solid rgba(217,163,90,.55);box-shadow:none;padding:14px 20px;gap:14px;border-radius:16px}
+.award svg{width:34px;height:34px}
+.award svg path,.award svg rect{fill:#d9a35a}.award svg path[fill=none]{fill:none;stroke:#d9a35a}
+.award b{font-size:19px;color:#f1ead8}
+.award .aw-k{font-size:12px;color:#d9a35a;opacity:1}
+.award .aw-t{font-size:14px;opacity:.7;margin-top:2px}
+@media(max-width:600px){.award{padding:12px 16px}.award svg{width:30px;height:30px}}
